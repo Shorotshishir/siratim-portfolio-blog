@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Validate
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true
           lfs: false
@@ -39,7 +39,7 @@ jobs:
     env:
       NEXT_PUBLIC_SITE_URL: https://sm-siratim.net
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true
           lfs: false
