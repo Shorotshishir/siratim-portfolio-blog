@@ -1,42 +1,29 @@
-# Portfolio Blog Starter
+# Siratim Portfolio Blog
 
-This is a porfolio site template complete with a blog. Includes:
+Personal portfolio and MDX blog with tags, RSS, a sitemap, and dynamic social preview images.
 
-- MDX and Markdown support
-- Optimized for SEO (sitemap, robots, JSON-LD schema)
-- RSS Feed
-- Dynamic OG images
-- Syntax highlighting
-- Tailwind v4
-- Vercel Speed Insights / Web Analytics
-- Geist font
+## Local development
 
-## Demo
-
-https://portfolio-blog-starter.vercel.app
-
-## How to Use
-
-You can choose from one of the following two methods to use this repository:
-
-### One-Click Deploy
-
-Deploy the example using [Vercel](https://vercel.com?utm_source=github&utm_medium=readme&utm_campaign=vercel-examples):
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/examples/tree/main/solutions/blog&project-name=blog&repository-name=blog)
-
-### Clone and Deploy
-
-Execute [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) with [pnpm](https://pnpm.io/installation) to bootstrap the example:
+Use Node.js 22 LTS and pnpm 9.9.0.
 
 ```bash
-pnpm create next-app --example https://github.com/vercel/examples/tree/main/solutions/blog blog
-```
-
-Then, run Next.js in development mode:
-
-```bash
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Deploy it to the cloud with [Vercel](https://vercel.com/templates) ([Documentation](https://nextjs.org/docs/app/building-your-application/deploying)).
+## Validation and deployment
+
+```bash
+pnpm check
+pnpm audit --prod
+```
+
+After `pnpm check` builds the site, run `pnpm start` and use `node scripts/smoke.mjs http://localhost:3000` in another terminal to check the production build.
+
+GitHub Actions validates pull requests to `main` and deploys pushes to `main` to Azure Static Web Apps. The deploy job checks the public site after upload. `NEXT_PUBLIC_SITE_URL` sets the site's canonical origin and the production smoke check target.
+
+### Check Azure compatibility before merging
+
+To test a committed change against Azure, push it to the dedicated branch with `git push origin HEAD:refs/heads/azure-compat`. The same workflow builds and deploys it to the public `compat` preview, then runs the smoke check against Azure's preview URL. Review the Azure action logs for the detected Node and Next.js versions, and confirm the `/rss` and `/og` checks pass.
+
+The site uses [Azure's hybrid Next.js preview](https://learn.microsoft.com/en-us/azure/static-web-apps/nextjs) for those two routes. Azure reads the requested Node version from `engines.node` in `package.json`.
